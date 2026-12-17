@@ -1,5 +1,6 @@
 import {createServer} from 'node:http';
 import {db} from './db.js';
+import {findAvailableRooms, validateAvailabilityQuery} from './availability.js';
 
 const send = (response, status, body) => {
   response.writeHead(status, {'content-type': 'application/json; charset=utf-8'});
@@ -23,6 +24,11 @@ createServer(async (request, response) => {
   const url = new URL(request.url, 'http://localhost');
   if (request.method === 'GET' && url.pathname === '/api/rooms') {
     return send(response, 200, db.prepare('SELECT * FROM rooms').all());
+  }
+  if (request.method === 'GET' && url.pathname === '/api/rooms/available') {
+    const query = validateAvailabilityQuery(url.searchParams);
+    if (query.error) return send(response, 400, {error: query.error});
+    return send(response, 200, findAvailableRooms(db, query));
   }
   if (request.method === 'GET' && url.pathname === '/api/bookings') {
     const owner = url.searchParams.get('owner');
