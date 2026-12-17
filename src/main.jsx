@@ -54,6 +54,11 @@ function App() {
       {screen === 'rooms' && <Rooms onBookRoom={handleBookRoom} />}
       {screen === 'book' && <BookingForm initialBooking={bookingDraft} />}
       {screen === 'my' && <MyBookings onBookRoom={() => handleBookRoom(null)} />}
+      <footer className="demo-notice">
+        Bản thử nghiệm v0.1 chạy trên gói miễn phí với SQLite cục bộ: dữ liệu đặt phòng mới có thể
+        quay về dữ liệu mẫu khi máy chủ ngủ (sau 15 phút không truy cập), khởi động lại hoặc deploy
+        bản mới.
+      </footer>
     </main>
   );
 }
