@@ -13,10 +13,10 @@ const TITLES = {
 
 function App() {
   const [screen, setScreen] = useState('rooms');
-  const [selectedRoomId, setSelectedRoomId] = useState(null);
+  const [bookingDraft, setBookingDraft] = useState(null);
 
-  const handleBookRoom = (roomId) => {
-    setSelectedRoomId(roomId ?? null);
+  const handleBookRoom = (draft) => {
+    setBookingDraft(draft ?? null);
     setScreen('book');
   };
 
@@ -35,7 +35,10 @@ function App() {
           <button
             type="button"
             className={screen === 'book' ? 'nav-btn active' : 'nav-btn'}
-            onClick={() => setScreen('book')}
+            onClick={() => {
+              setBookingDraft(null);
+              setScreen('book');
+            }}
           >
             Đặt phòng
           </button>
@@ -49,8 +52,8 @@ function App() {
         </nav>
       </header>
       {screen === 'rooms' && <Rooms onBookRoom={handleBookRoom} />}
-      {screen === 'book' && <BookingForm initialRoomId={selectedRoomId} />}
-      {screen === 'my' && <MyBookings onBookRoom={() => handleBookRoom()} />}
+      {screen === 'book' && <BookingForm initialBooking={bookingDraft} />}
+      {screen === 'my' && <MyBookings onBookRoom={() => handleBookRoom(null)} />}
     </main>
   );
 }

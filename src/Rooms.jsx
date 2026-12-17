@@ -183,7 +183,18 @@ export default function Rooms({onBookRoom}) {
               <button
                 type="button"
                 className="btn-primary room-book-btn"
-                onClick={() => onBookRoom(room.id)}
+                onClick={() =>
+                  onBookRoom({
+                    roomId: room.id,
+                    ...(activeFilter
+                      ? {
+                          date: activeFilter.date,
+                          startTime: activeFilter.startTime,
+                          endTime: activeFilter.endTime,
+                        }
+                      : {}),
+                  })
+                }
               >
                 Đặt phòng này
               </button>
